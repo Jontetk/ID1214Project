@@ -1,0 +1,10 @@
+Name
+owners average
+
+isfree
+dlc amount
+supported langs
+price default
+platforms
+categories
+genres

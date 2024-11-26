@@ -4,7 +4,7 @@ import json
 
 url = "https://steamspy.com/api.php"
 params = {"request":"all",
-          "page":1}
+          "page":0}
 
 resp = requests.get(url=url,params=params)
 data = {}
