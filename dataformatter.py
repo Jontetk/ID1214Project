@@ -2,10 +2,12 @@ import json
 import requests
 import time
 from collections import defaultdict
+from currency_converter import ECB_URL, CurrencyConverter
 
 with open("dataf.json","r") as dataf:
     datafrfile = json.load(dataf)
 
+currency = CurrencyConverter(fallback_on_missing_rate=True)
 totaldata = {}
 for key,values in datafrfile.items():
     resp = requests.get(url="https://store.steampowered.com/api/appdetails",params={"appids":key})
@@ -20,12 +22,12 @@ for key,values in datafrfile.items():
     newdata["dlc"] = datafrweb["dlc"]
     newdata["suplang"] = datafrweb["supported_languages"]
     if newdata["isfree"]:
-        newdata["price"] = {"price":0,"curr":"EUR"}
+        newdata["price"] = 0
     else:   
         try:
-            newdata["price"] = {"price":datafrweb["price_overview"]["final"],"curr":datafrweb["price_overview"]["currency"]}
+            newdata["price"] = int(currency.convert(datafrweb["price_overview"]["final"],datafrweb["price_overview"]["currency"]))
         except TypeError:
-            time.sleep(2)
+         
             continue
     newdata["platforms"] = datafrweb["platforms"]
     newdata["categories"] = datafrweb["categories"]
@@ -38,6 +40,8 @@ for key,values in datafrfile.items():
     
 
 
-
+    print(key)
     totaldata.update({key:newdata})
-    time.sleep(2)
+    
+with open("totaldata.json","w") as tot_data_fil:
+    json.dump(tot_data_fil,totaldata,indent=2)
