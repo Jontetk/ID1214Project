@@ -37,3 +37,4 @@ columns_to_drop = ['detailed_description', 'about_the_game', 'short_description'
 
 new_df = games_df.drop(columns=columns_to_drop)
 
+new_df = new_df.infer_objects()
