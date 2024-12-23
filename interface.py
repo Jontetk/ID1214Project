@@ -1,12 +1,11 @@
 import sys
 import pandas
-import tkinter as tk
+
 def no_gui():
     while True:
         command = input("Enter command: ")
         if command == "data":
-            input_data = {}
-            input_data["app"] = {}
+            input_data = {"app":{}}            
             app_input_data = input_data["app"]
             app_input_data["release_date"] =int(input("Month you plan to release? number:"))
             app_input_data["required_age"] = int(input("Minimum age?:"))
@@ -32,7 +31,7 @@ def no_gui():
             app_input_data["supported_languages"] = input("Supported Languages? Use , to seperate:").split(",")
             app_input_data["categories"] = input("Categories? Use , to seperate:").split(",")
             app_input_data["genres"] = input("Genres? Use , to seperate:").split(",")
-            computedata(input_data)
+            print(computedata(input_data))
         elif command == "exit":
             return None
         elif command == "langs": 
@@ -225,14 +224,18 @@ def no_gui():
 
 
 def gui():
+    try:
+        import tkinter as tk
+    except:
+        print("Tkinter not installed, install tkinter or use no-gui argument")
+        return None
     main_window = tk.Tk()
-    main_window['bg'] = "#212121"
     main_window.title("Interface")
     window = tk.Frame(main_window,bg=main_window['bg'])
     window.pack()
     selector_frame = tk.Frame(window,bg=window["bg"])
     selector_frame.pack(pady=10)
-    selector_lbl = tk.Label(selector_frame,text="Select Languages,genres,categories",bg=window['bg'],fg="white")
+    selector_lbl = tk.Label(selector_frame,text="Select Languages,genres,categories",bg=window['bg'])
     selector_lbl.pack(side=tk.TOP,pady=10)
     
     langs = ['Afrikaans',
@@ -454,64 +457,64 @@ def gui():
 
     rel_date_frame = tk.Frame(window,bg=window['bg'])
     rel_date_text = tk.Text(rel_date_frame,height=1,width=20)
-    rel_date_lbl = tk.Label(rel_date_frame,text="Release month",bg=window["bg"],fg="white")
+    rel_date_lbl = tk.Label(rel_date_frame,text="Release month",bg=window["bg"])
     rel_date_lbl.pack(side=tk.LEFT,padx=10)
     rel_date_text.pack(side=tk.RIGHT,padx=10)
     rel_date_frame.pack(pady=10)
 
     age_frame = tk.Frame(window,bg=window['bg'])
     age_text = tk.Text(age_frame,height=1,width=20)
-    age_lbl = tk.Label(age_frame,text="Required age",bg=window["bg"],fg="white")
+    age_lbl = tk.Label(age_frame,text="Required age",bg=window["bg"])
     age_lbl.pack(side=tk.LEFT,padx=10)
     age_text.pack(side=tk.RIGHT,padx=10)
     age_frame.pack(pady=10)
 
     price_frame = tk.Frame(window,bg=window['bg'])
     price_text = tk.Text(price_frame,height=1,width=20)
-    price_lbl = tk.Label(price_frame,text="Price",bg=window["bg"],fg="white")
+    price_lbl = tk.Label(price_frame,text="Price",bg=window["bg"])
     price_lbl.pack(side=tk.LEFT,padx=10)
     price_text.pack(side=tk.RIGHT,padx=10)
     price_frame.pack(pady=10)
 
     dlc_frame = tk.Frame(window,bg=window['bg'])
     dlc_text = tk.Text(dlc_frame,height=1,width=20)
-    dlc_lbl = tk.Label(dlc_frame,text="Amount of dlcs",bg=window["bg"],fg="white")
+    dlc_lbl = tk.Label(dlc_frame,text="Amount of dlcs",bg=window["bg"])
     dlc_lbl.pack(side=tk.LEFT,padx=10)
     dlc_text.pack(side=tk.RIGHT,padx=10)
     dlc_frame.pack(pady=10)
 
     achi_frame = tk.Frame(window,bg=window['bg'])
     achi_text = tk.Text(achi_frame,height=1,width=20)
-    achi_lbl = tk.Label(achi_frame,text="Amount of achievements",bg=window["bg"],fg="white")
+    achi_lbl = tk.Label(achi_frame,text="Amount of achievements",bg=window["bg"])
     achi_lbl.pack(side=tk.LEFT,padx=10)
     achi_text.pack(side=tk.RIGHT,padx=10)
     achi_frame.pack(pady=10)
 
-    win_var = tk.StringVar(value=True)
+    win_var = tk.StringVar(value="True")
     win_frame = tk.Frame(window,bg=window['bg'])
-    win_rad1 = tk.Radiobutton(win_frame,text="Yes",variable=win_var,value=True)
-    win_rad2 = tk.Radiobutton(win_frame,text="No",variable=win_var,value=False)
-    win_lbl = tk.Label(win_frame,text="Windows support",bg = window['bg'],fg ="white")
+    win_rad1 = tk.Radiobutton(win_frame,text="Yes",variable=win_var,value="True")
+    win_rad2 = tk.Radiobutton(win_frame,text="No",variable=win_var,value="False")
+    win_lbl = tk.Label(win_frame,text="Windows support",bg = window['bg'])
     win_lbl.pack(side=tk.LEFT)
     win_rad1.pack(side=tk.LEFT)
     win_rad2.pack(side=tk.LEFT)
     win_frame.pack(pady=10)
 
-    mac_var = tk.StringVar(value=True)
+    mac_var = tk.StringVar(value="True")
     mac_frame = tk.Frame(window,bg=window['bg'])
-    mac_rad1 = tk.Radiobutton(mac_frame,text="Yes",variable=mac_var,value=True)
-    mac_rad2 = tk.Radiobutton(mac_frame,text="No",variable=mac_var,value=False)
-    mac_lbl = tk.Label(mac_frame,text="Mac support",bg = window['bg'],fg ="white")
+    mac_rad1 = tk.Radiobutton(mac_frame,text="Yes",variable=mac_var,value="True")
+    mac_rad2 = tk.Radiobutton(mac_frame,text="No",variable=mac_var,value="False")
+    mac_lbl = tk.Label(mac_frame,text="Mac support",bg = window['bg'])
     mac_lbl.pack(side=tk.LEFT)
     mac_rad1.pack(side=tk.LEFT)
     mac_rad2.pack(side=tk.LEFT)
     mac_frame.pack(pady=10)
 
-    linux_var = tk.StringVar(value=True)
+    linux_var = tk.StringVar(value="True")
     linux_frame = tk.Frame(window,bg=window['bg'])
-    linux_rad1 = tk.Radiobutton(linux_frame,text="Yes",variable=linux_var,value=True)
-    linux_rad2 = tk.Radiobutton(linux_frame,text="No",variable=linux_var,value=False)
-    linux_lbl = tk.Label(linux_frame,text="Linux support",bg = window['bg'],fg ="white")
+    linux_rad1 = tk.Radiobutton(linux_frame,text="Yes",variable=linux_var,value="True")
+    linux_rad2 = tk.Radiobutton(linux_frame,text="No",variable=linux_var,value="False")
+    linux_lbl = tk.Label(linux_frame,text="Linux support",bg = window['bg'])
     linux_lbl.pack(side=tk.LEFT)
     linux_rad1.pack(side=tk.LEFT)
     linux_rad2.pack(side=tk.LEFT)
@@ -522,18 +525,38 @@ def gui():
     
     
     def submit_fnc():
+        input_data = {"app":{}}
+        app_input_data = input_data["app"]
+    
+        app_input_data["supported_languages"] = [langs[i] for i in lang_select.curselection()]
+  
+        app_input_data["categories"] = [cats[i] for i in cat_select.curselection()]
+      
+        app_input_data["genres"] = [gens[i] for i in gen_select.curselection()]
+
+        app_input_data["release_date"] = int(rel_date_text.get("1.0",tk.END).strip())
+
+        app_input_data["required_age"] = int(age_text.get("1.0",tk.END).strip())
+
+        app_input_data["price"]= float(price_text.get("1.0",tk.END).strip())
+
+        app_input_data["dlc_count"]=int(dlc_text.get("1.0",tk.END).strip())
+
+        app_input_data["windows"] = eval(win_var.get())
+
+        app_input_data["mac"] = eval(mac_var.get())
+
+        app_input_data["linux"] = eval(linux_var.get())
+  
+        comp_ret = computedata(input_data)
+
+
         window.pack_forget()
         res_text.config(state="normal")
         res_text.delete('1.0', tk.END)
-        res_text.insert(tk.INSERT,"TEST")
+        res_text.insert(tk.INSERT,comp_ret)
         res_text.config(state="disabled")
         res_window.pack()
-
-
-
-
-
-
 
 
 
@@ -549,7 +572,7 @@ def gui():
     submit_btn.pack()
 
     res_window = tk.Frame(main_window,bg=main_window['bg'])
-    res_text = tk.Text(res_window,height=20,state="disabled",width=50,bg=window["bg"],fg="White")
+    res_text = tk.Text(res_window,height=20,state="disabled",width=50,bg=window["bg"])
     res_text.pack()
 
     return_btn = tk.Button(res_window,text="Return",command=return_to_window)
@@ -767,7 +790,8 @@ def computedata(input_data):
     for col in req_cols:
         if col not in input_df.columns:
             input_df[col] = 0
-            
+    ret = "OUTPUT FROM MODELE HERE"
+    return ret
         
 
 
