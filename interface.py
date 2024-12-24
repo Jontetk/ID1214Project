@@ -1,244 +1,11 @@
 import sys
 import pandas
-
-def no_gui():
-    while True:
-        command = input("Enter command: ")
-        if command == "data":
-            input_data = {"app":{}}            
-            app_input_data = input_data["app"]
-            app_input_data["release_date"] =int(input("Month you plan to release? number:"))
-            app_input_data["required_age"] = int(input("Minimum age?:"))
-            app_input_data["price"]= float(input("Price? in format 10.99:"))
-            app_input_data["dlc_count"]=int(input("dlc amount?:"))
-            app_input_data["windows"] = input("Windows support?[y/n]:").lower()
-            if app_input_data["windows"] == "y":
-                app_input_data["windows"] = True
-            else:
-                app_input_data["windows"] = False
-            app_input_data["mac"] = input("Mac support?[y/n]:").lower()
-            if app_input_data["mac"] == "y":
-                app_input_data["mac"] = True
-            else:
-                app_input_data["mac"] = False
-        
-            app_input_data["linux"] = input("Linux support?[y/n]:").lower()
-            if app_input_data["linux"] == "y":
-                app_input_data["linux"] = True
-            else:
-                app_input_data["linux"] = False
-            app_input_data["achievements"] = int(input("Number of achievements?:"))
-            app_input_data["supported_languages"] = input("Supported Languages? Use , to seperate:").split(",")
-            app_input_data["categories"] = input("Categories? Use , to seperate:").split(",")
-            app_input_data["genres"] = input("Genres? Use , to seperate:").split(",")
-            print(computedata(input_data))
-        elif command == "exit":
-            return None
-        elif command == "langs": 
-            print(['Afrikaans',
- 'Albanian',
- 'Amharic',
- 'Arabic',
- 'Armenian',
- 'Assamese',
- 'Azerbaijani',
- 'Bangla',
- 'Basque',
- 'Belarusian',
- 'Bosnian',
- 'Bulgarian',
- 'Catalan',
- 'Cherokee',
- 'Croatian',
- 'Czech',
- 'Danish',
- 'Dari',
- 'Dutch',
- 'English',
- 'Estonian',
- 'Filipino',
- 'Finnish',
- 'French',
- 'Galician',
- 'Georgian',
- 'German',
- 'Greek',
- 'Gujarati',
- 'Hausa',
- 'Hebrew',
- 'Hindi',
- 'Hungarian',
- 'Icelandic',
- 'Igbo',
- 'Indonesian',
- 'Irish',
- 'Italian',
- 'Japanese',
- "K'iche'",
- 'Kannada',
- 'Kazakh',
- 'Khmer',
- 'Kinyarwanda',
- 'Konkani',
- 'Korean',
- 'Kyrgyz',
- 'Latvian',
- 'Lithuanian',
- 'Luxembourgish',
- 'Macedonian',
- 'Malay',
- 'Malayalam',
- 'Maltese',
- 'Maori',
- 'Marathi',
- 'Mongolian',
- 'Nepali',
- 'Norwegian',
- 'Odia',
- 'Persian',
- 'Polish',
- 'Portuguese',
- 'Portuguese - Brazil',
- 'Portuguese - Portugal',
- 'Punjabi (Gurmukhi)',
- 'Punjabi (Shahmukhi)',
- 'Quechua',
- 'Romanian',
- 'Russian',
- 'Scots',
- 'Serbian',
- 'Simplified Chinese',
- 'Sindhi',
- 'Sinhala',
- 'Slovak',
- 'Slovakian',
- 'Slovenian',
- 'Sorani',
- 'Sotho',
- 'Spanish - Latin America',
- 'Spanish - Spain',
- 'Swahili',
- 'Swedish',
- 'Tajik',
- 'Tamil',
- 'Tatar',
- 'Telugu',
- 'Thai',
- 'Tigrinya',
- 'Traditional Chinese',
- 'Traditional Chinese (text only)',
- 'Tswana',
- 'Turkish',
- 'Turkmen',
- 'Ukrainian',
- 'Urdu',
- 'Uyghur',
- 'Uzbek',
- 'Valencian',
- 'Vietnamese',
- 'Welsh',
- 'Wolof',
- 'Xhosa',
- 'Yoruba',
- 'Zulu'])
-        elif command == "genres":
-            print(['360 Video',
- 'Accounting',
- 'Action',
- 'Adventure',
- 'Animation & Modeling',
- 'Audio Production',
- 'Casual',
- 'Design & Illustration',
- 'Documentary',
- 'Early Access',
- 'Education',
- 'Episodic',
- 'Free To Play',
- 'Free to Play',
- 'Game Development',
- 'Gore',
- 'Indie',
- 'Massively Multiplayer',
- 'Movie',
- 'Nudity',
- 'Photo Editing',
- 'RPG',
- 'Racing',
- 'Sexual Content',
- 'Short',
- 'Simulation',
- 'Software Training',
- 'Sports',
- 'Strategy',
- 'Tutorial',
- 'Utilities',
- 'Video Production',
- 'Violent',
- 'Web Publishing'])
-        elif command == "cats":
-            print(['Captions available',
- 'Co-op',
- 'Commentary available',
- 'Cross-Platform Multiplayer',
- 'Family Sharing',
- 'Full controller support',
- 'HDR available',
- 'In-App Purchases',
- 'Includes Source SDK',
- 'Includes level editor',
- 'LAN Co-op',
- 'LAN PvP',
- 'MMO',
- 'Mods',
- 'Mods (require HL2)',
- 'Multi-player',
- 'Online Co-op',
- 'Online PvP',
- 'Partial Controller Support',
- 'PvP',
- 'Remote Play Together',
- 'Remote Play on Phone',
- 'Remote Play on TV',
- 'Remote Play on Tablet',
- 'Shared/Split Screen',
- 'Shared/Split Screen Co-op',
- 'Shared/Split Screen PvP',
- 'Single-player',
- 'Stats',
- 'Steam Achievements',
- 'Steam Cloud',
- 'Steam Leaderboards',
- 'Steam Trading Cards',
- 'Steam Turn Notifications',
- 'Steam Workshop',
- 'SteamVR Collectibles',
- 'Tracked Controller Support',
- 'VR Only',
- 'VR Support',
- 'VR Supported',
- 'Valve Anti-Cheat enabled'])
-        else:
-            print("Use data to answer some questions about your game\n For some inputs, , seperated input is required, for allowed input in these fileds use the commands:\n"
-                  +"langs - to see all valid languages\ncats - to see all supported categories\ngenres - to see all supported genres")
+import pickle
+import threading
 
 
-def gui():
-    try:
-        import tkinter as tk
-    except:
-        print("Tkinter not installed, install tkinter or use no-gui argument")
-        return None
-    main_window = tk.Tk()
-    main_window.title("Interface")
-    window = tk.Frame(main_window,bg=main_window['bg'])
-    window.pack()
-    selector_frame = tk.Frame(window,bg=window["bg"])
-    selector_frame.pack(pady=10)
-    selector_lbl = tk.Label(selector_frame,text="Select Languages,genres,categories",bg=window['bg'])
-    selector_lbl.pack(side=tk.TOP,pady=10)
-    
-    langs = ['Afrikaans',
+
+langs = ['Afrikaans',
  'Albanian',
  'Amharic',
  'Arabic',
@@ -344,19 +111,7 @@ def gui():
  'Xhosa',
  'Yoruba',
  'Zulu']
-    lang_frame = tk.Frame(selector_frame)
-    lang_frame.pack(side=tk.LEFT,padx=10)
-    lang_select = tk.Listbox(lang_frame,selectmode=tk.MULTIPLE,height=10,exportselection=False)
-    for lang in langs:
-        lang_select.insert(tk.END,lang)
-    lang_select.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
-    lang_scroll = tk.Scrollbar(lang_frame,orient=tk.VERTICAL)
-    lang_scroll.pack(side=tk.RIGHT,fill=tk.Y)
-
-    lang_select.config(yscrollcommand=lang_scroll.set)
-    lang_scroll.config(command=lang_select.yview)
-   
-    gens = ['360 Video',
+gens = ['360 Video',
  'Accounting',
  'Action',
  'Adventure',
@@ -390,19 +145,7 @@ def gui():
  'Video Production',
  'Violent',
  'Web Publishing']
-    gen_frame = tk.Frame(selector_frame)
-    gen_frame.pack(side=tk.LEFT,padx=10)
-    gen_select = tk.Listbox(gen_frame,selectmode=tk.MULTIPLE,height=10,exportselection=False)
-    for gen in gens:
-        gen_select.insert(tk.END,gen)
-    gen_select.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
-    gen_scroll = tk.Scrollbar(gen_frame,orient=tk.VERTICAL)
-    gen_scroll.pack(side=tk.RIGHT,fill=tk.Y)
-
-    gen_select.config(yscrollcommand=gen_scroll.set)
-    gen_scroll.config(command=gen_select.yview)
-
-    cats = ['Captions available',
+cats = ['Captions available',
  'Co-op',
  'Commentary available',
  'Cross-Platform Multiplayer',
@@ -443,6 +186,95 @@ def gui():
  'VR Support',
  'VR Supported',
  'Valve Anti-Cheat enabled']
+
+
+
+
+def no_gui():
+    while True:
+        command = input("Enter command: ")
+        if command == "data":
+            input_data = {"app":{}}            
+            app_input_data = input_data["app"]
+            app_input_data["release_date"] =int(input("Month you plan to release? number:"))
+            app_input_data["required_age"] = int(input("Minimum age?:"))
+            app_input_data["price"]= float(input("Price? in format 10.99:"))
+            app_input_data["dlc_count"]=int(input("dlc amount?:"))
+            app_input_data["windows"] = input("Windows support?[y/n]:").lower()
+            if app_input_data["windows"] == "y":
+                app_input_data["windows"] = True
+            else:
+                app_input_data["windows"] = False
+            app_input_data["mac"] = input("Mac support?[y/n]:").lower()
+            if app_input_data["mac"] == "y":
+                app_input_data["mac"] = True
+            else:
+                app_input_data["mac"] = False
+        
+            app_input_data["linux"] = input("Linux support?[y/n]:").lower()
+            if app_input_data["linux"] == "y":
+                app_input_data["linux"] = True
+            else:
+                app_input_data["linux"] = False
+            app_input_data["achievements"] = int(input("Number of achievements?:"))
+            app_input_data["supported_languages"] = input("Supported Languages? Use , to seperate:").split(",")
+            app_input_data["categories"] = input("Categories? Use , to seperate:").split(",")
+            app_input_data["genres"] = input("Genres? Use , to seperate:").split(",")
+            
+            
+            print(computedata(input_data))
+        elif command == "exit":
+            return None
+        elif command == "langs": 
+            print(langs)
+        elif command == "genres":
+            print(gens)
+        elif command == "cats":
+            print(cats)
+        else:
+            print("Use data to answer some questions about your game\n For some inputs, , seperated input is required, for allowed input in these fileds use the commands:\n"
+                  +"langs - to see all valid languages\ncats - to see all supported categories\ngenres - to see all supported genres")
+
+
+def gui():
+    try:
+        import tkinter as tk
+    except:
+        print("Tkinter not installed, install tkinter or use no-gui argument")
+        return None
+    main_window = tk.Tk()
+    main_window.title("Interface")
+    window = tk.Frame(main_window,bg=main_window['bg'])
+    window.pack()
+    selector_frame = tk.Frame(window,bg=window["bg"])
+    selector_frame.pack(pady=10)
+    selector_lbl = tk.Label(selector_frame,text="Select Languages,genres,categories",bg=window['bg'])
+    selector_lbl.pack(side=tk.TOP,pady=10)
+    
+    lang_frame = tk.Frame(selector_frame)
+    lang_frame.pack(side=tk.LEFT,padx=10)
+    lang_select = tk.Listbox(lang_frame,selectmode=tk.MULTIPLE,height=10,exportselection=False)
+    for lang in langs:
+        lang_select.insert(tk.END,lang)
+    lang_select.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
+    lang_scroll = tk.Scrollbar(lang_frame,orient=tk.VERTICAL)
+    lang_scroll.pack(side=tk.RIGHT,fill=tk.Y)
+
+    lang_select.config(yscrollcommand=lang_scroll.set)
+    lang_scroll.config(command=lang_select.yview)
+   
+    gen_frame = tk.Frame(selector_frame)
+    gen_frame.pack(side=tk.LEFT,padx=10)
+    gen_select = tk.Listbox(gen_frame,selectmode=tk.MULTIPLE,height=10,exportselection=False)
+    for gen in gens:
+        gen_select.insert(tk.END,gen)
+    gen_select.pack(side=tk.LEFT,fill=tk.BOTH,expand=True)
+    gen_scroll = tk.Scrollbar(gen_frame,orient=tk.VERTICAL)
+    gen_scroll.pack(side=tk.RIGHT,fill=tk.Y)
+
+    gen_select.config(yscrollcommand=gen_scroll.set)
+    gen_scroll.config(command=gen_select.yview)
+
     cat_frame = tk.Frame(selector_frame)
     cat_frame.pack(side=tk.LEFT,padx=10)
     cat_select = tk.Listbox(cat_frame,selectmode=tk.MULTIPLE,height=10,exportselection=False)
@@ -525,6 +357,8 @@ def gui():
     
     
     def submit_fnc():
+
+
         input_data = {"app":{}}
         app_input_data = input_data["app"]
     
@@ -542,25 +376,33 @@ def gui():
 
         app_input_data["dlc_count"]=int(dlc_text.get("1.0",tk.END).strip())
 
+        app_input_data["achievements"]=int(achi_text.get("1.0",tk.END).strip())
+
         app_input_data["windows"] = eval(win_var.get())
 
         app_input_data["mac"] = eval(mac_var.get())
 
         app_input_data["linux"] = eval(linux_var.get())
-  
-        comp_ret = computedata(input_data)
+        
+           
 
 
+
+        compute_proc = threading.Thread(target=computedata,args=[input_data,res_text,return_btn,tk])
+        compute_proc.start()
         window.pack_forget()
         res_text.config(state="normal")
         res_text.delete('1.0', tk.END)
-        res_text.insert(tk.INSERT,comp_ret)
+        res_text.insert(tk.INSERT,"Processing! \nPlease wait")
         res_text.config(state="disabled")
+        return_btn.pack_forget()
         res_window.pack()
 
 
 
     def return_to_window():
+
+
         res_window.pack_forget()
         window.pack()
 
@@ -586,7 +428,7 @@ def gui():
 
 
 
-def computedata(input_data):
+def computedata(input_data,res_text=None,return_btn=None,tk=None):
 
     input_df = pandas.DataFrame.from_dict(data=input_data).transpose()
 
@@ -596,203 +438,39 @@ def computedata(input_data):
     input_df = input_df.join(dum_category) 
     input_df = input_df.join(dum_genres)
     input_df = input_df.join(dum_suplang)
+    input_df.drop(columns=["categories","genres","supported_languages"],inplace=True)
     del input_data
     del dum_category
     del dum_genres
     del dum_suplang
-    req_cols = ['Captions available',
-    'Co-op',
-    'Commentary available',
-    'Cross-Platform Multiplayer',
-    'Family Sharing',
-    'Full controller support',
-    'HDR available',
-    'In-App Purchases',
-    'Includes Source SDK',
-    'Includes level editor',
-    'LAN Co-op',
-    'LAN PvP',
-    'MMO',
-    'Mods',
-    'Mods (require HL2)',
-    'Multi-player',
-    'Online Co-op',
-    'Online PvP',
-    'Partial Controller Support',
-    'PvP',
-    'Remote Play Together',
-    'Remote Play on Phone',
-    'Remote Play on TV',
-    'Remote Play on Tablet',
-    'Shared/Split Screen',
-    'Shared/Split Screen Co-op',
-    'Shared/Split Screen PvP',
-    'Single-player',
-    'Stats',
-    'Steam Achievements',
-    'Steam Cloud',
-    'Steam Leaderboards',
-    'Steam Trading Cards',
-    'Steam Turn Notifications',
-    'Steam Workshop',
-    'SteamVR Collectibles',
-    'Tracked Controller Support',
-    'VR Only',
-    'VR Support',
-    'VR Supported',
-    'Valve Anti-Cheat enabled',
-    'Captions available',
-    'Co-op',
-    'Commentary available',
-    'Cross-Platform Multiplayer',
-    'Family Sharing',
-    'Full controller support',
-    'HDR available',
-    'In-App Purchases',
-    'Includes Source SDK',
-    'Includes level editor',
-    'LAN Co-op',
-    'LAN PvP',
-    'MMO',
-    'Mods',
-    'Mods (require HL2)',
-    'Multi-player',
-    'Online Co-op',
-    'Online PvP',
-    'Partial Controller Support',
-    'PvP',
-    'Remote Play Together',
-    'Remote Play on Phone',
-    'Remote Play on TV',
-    'Remote Play on Tablet',
-    'Shared/Split Screen',
-    'Shared/Split Screen Co-op',
-    'Shared/Split Screen PvP',
-    'Single-player',
-    'Stats',
-    'Steam Achievements',
-    'Steam Cloud',
-    'Steam Leaderboards',
-    'Steam Trading Cards',
-    'Steam Turn Notifications',
-    'Steam Workshop',
-    'SteamVR Collectibles',
-    'Tracked Controller Support',
-    'VR Only',
-    'VR Support',
-    'VR Supported',
-    'Valve Anti-Cheat enabled','Afrikaans',
-    'Albanian',
-    'Amharic',
-    'Arabic',
-    'Armenian',
-    'Assamese',
-    'Azerbaijani',
-    'Bangla',
-    'Basque',
-    'Belarusian',
-    'Bosnian',
-    'Bulgarian',
-    'Catalan',
-    'Cherokee',
-    'Croatian',
-    'Czech',
-    'Danish',
-    'Dari',
-    'Dutch',
-    'English',
-    'Estonian',
-    'Filipino',
-    'Finnish',
-    'French',
-    'Galician',
-    'Georgian',
-    'German',
-    'Greek',
-    'Gujarati',
-    'Hausa',
-    'Hebrew',
-    'Hindi',
-    'Hungarian',
-    'Icelandic',
-    'Igbo',
-    'Indonesian',
-    'Irish',
-    'Italian',
-    'Japanese',
-    "K'iche'",
-    'Kannada',
-    'Kazakh',
-    'Khmer',
-    'Kinyarwanda',
-    'Konkani',
-    'Korean',
-    'Kyrgyz',
-    'Latvian',
-    'Lithuanian',
-    'Luxembourgish',
-    'Macedonian',
-    'Malay',
-    'Malayalam',
-    'Maltese',
-    'Maori',
-    'Marathi',
-    'Mongolian',
-    'Nepali',
-    'Norwegian',
-    'Odia',
-    'Persian',
-    'Polish',
-    'Portuguese',
-    'Portuguese - Brazil',
-    'Portuguese - Portugal',
-    'Punjabi (Gurmukhi)',
-    'Punjabi (Shahmukhi)',
-    'Quechua',
-    'Romanian',
-    'Russian',
-    'Scots',
-    'Serbian',
-    'Simplified Chinese',
-    'Sindhi',
-    'Sinhala',
-    'Slovak',
-    'Slovakian',
-    'Slovenian',
-    'Sorani',
-    'Sotho',
-    'Spanish - Latin America',
-    'Spanish - Spain',
-    'Swahili',
-    'Swedish',
-    'Tajik',
-    'Tamil',
-    'Tatar',
-    'Telugu',
-    'Thai',
-    'Tigrinya',
-    'Traditional Chinese',
-    'Traditional Chinese (text only)',
-    'Tswana',
-    'Turkish',
-    'Turkmen',
-    'Ukrainian',
-    'Urdu',
-    'Uyghur',
-    'Uzbek',
-    'Valencian',
-    'Vietnamese',
-    'Welsh',
-    'Wolof',
-    'Xhosa',
-    'Yoruba',
-    'Zulu']
+    req_cols = langs+cats+gens
     for col in req_cols:
         if col not in input_df.columns:
             input_df[col] = 0
-    ret = "OUTPUT FROM MODELE HERE"
-    return ret
-        
+    order = ['release_date', 'required_age', 'price', 'dlc_count', 'windows', 'mac', 'linux', 'achievements', 'Captions available', 'Co-op', 'Commentary available', 'Cross-Platform Multiplayer', 'Family Sharing', 'Full controller support', 'HDR available', 'In-App Purchases', 'Includes Source SDK', 'Includes level editor', 'LAN Co-op', 'LAN PvP', 'MMO', 'Mods', 'Mods (require HL2)', 'Multi-player', 'Online Co-op',
+    'Online PvP', 'Partial Controller Support', 'PvP', 'Remote Play Together', 'Remote Play on Phone', 'Remote Play on TV', 'Remote Play on Tablet', 'Shared/Split Screen', 'Shared/Split Screen Co-op', 'Shared/Split Screen PvP', 'Single-player', 'Stats', 'Steam Achievements', 'Steam Cloud', 'Steam Leaderboards', 'Steam Trading Cards', 'Steam Turn Notifications', 'Steam Workshop', 'SteamVR Collectibles', 
+    'Tracked Controller Support', 'VR Only', 'VR Support', 'VR Supported', 'Valve Anti-Cheat enabled', '360 Video', 'Accounting', 'Action', 'Adventure', 'Animation & Modeling', 'Audio Production', 'Casual', 'Design & Illustration', 'Documentary', 'Early Access', 'Education', 'Episodic', 'Free To Play', 'Free to Play', 'Game Development', 'Gore', 'Indie', 'Massively Multiplayer', 'Movie', 'Nudity', 'Photo Editing', 
+    'RPG', 'Racing', 'Sexual Content', 'Short', 'Simulation', 'Software Training', 'Sports', 'Strategy', 'Tutorial', 'Utilities', 'Video Production', 'Violent', 'Web Publishing', 'Afrikaans', 'Albanian', 'Amharic', 'Arabic', 'Armenian', 'Assamese', 'Azerbaijani', 'Bangla', 'Basque', 'Belarusian', 'Bosnian', 'Bulgarian', 'Catalan', 'Cherokee', 'Croatian', 'Czech', 'Danish', 'Dari', 'Dutch', 'English', 'Estonian', 
+    'Filipino', 'Finnish', 'French', 'Galician', 'Georgian', 'German', 'Greek', 'Gujarati', 'Hausa', 'Hebrew', 'Hindi', 'Hungarian', 'Icelandic', 'Igbo', 'Indonesian', 'Irish', 'Italian', 'Japanese', "K'iche'", 'Kannada', 'Kazakh', 'Khmer', 'Kinyarwanda', 'Konkani', 'Korean', 'Kyrgyz', 'Latvian', 'Lithuanian', 'Luxembourgish', 'Macedonian', 'Malay', 'Malayalam', 'Maltese', 'Maori', 'Marathi', 'Mongolian', 'Nepali', 
+    'Norwegian', 'Odia', 'Persian', 'Polish', 'Portuguese', 'Portuguese - Brazil', 'Portuguese - Portugal', 'Punjabi (Gurmukhi)', 'Punjabi (Shahmukhi)', 'Quechua', 'Romanian', 'Russian', 'Scots', 'Serbian', 'Simplified Chinese', 'Sindhi',
+    'Sinhala', 'Slovak', 'Slovakian', 'Slovenian', 'Sorani', 'Sotho', 'Spanish - Latin America', 'Spanish - Spain', 'Swahili', 'Swedish', 'Tajik', 'Tamil', 'Tatar', 'Telugu', 'Thai', 'Tigrinya', 'Traditional Chinese', 'Traditional Chinese (text only)', 'Tswana', 'Turkish', 'Turkmen', 'Ukrainian', 'Urdu', 'Uyghur', 'Uzbek', 'Valencian', 'Vietnamese', 'Welsh', 'Wolof', 'Xhosa', 'Yoruba', 'Zulu']
+    input_df = input_df[order]
+    with open("model-multioutput","rb") as modelfile:
+        model,scaler = pickle.load(file=modelfile)
+    input_df = pandas.DataFrame(scaler.transform(input_df), index=input_df.index, columns=input_df.columns)
+    prediction = model.predict(input_df)
+    ret = ("Percentage of reviews positive: "+str(prediction[0][0])
+                    +"\nEstimated owners:"+str(prediction[0][1]))
+    if tk is not None:
+
+        res_text.config(state="normal")
+        res_text.delete('1.0', tk.END)
+        res_text.insert(tk.INSERT,ret)
+        res_text.config(state="disabled")
+        return_btn.pack()
+
+    else:
+        return ret
 
 
 if len(sys.argv)>1 and sys.argv[1] == "no-gui":
